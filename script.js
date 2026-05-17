@@ -682,13 +682,16 @@ function orderProductViaWhatsApp(name, price) {
 window.orderProductViaWhatsApp = orderProductViaWhatsApp;
 
 // ========== NEWSLETTER FORM ==========
-document.getElementById('newsletterForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const success = document.getElementById('newsletterSuccess');
-  success.style.display = 'block';
-  e.target.reset();
-  setTimeout(() => { success.style.display = 'none'; }, 4000);
-});
+const newsletterForm = document.getElementById('newsletterForm');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const success = document.getElementById('newsletterSuccess');
+    if (success) success.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { if (success) success.style.display = 'none'; }, 4000);
+  });
+}
 
 // ========== FAQ ACCORDION ==========
 document.querySelectorAll('.faq-q').forEach(btn => {
