@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Clutch Store - Morocco's premier tech store. Shop the latest smartphones, accessories, smart watches, and professional repair services.">
+  <title>Clutch Store | Premium Tech & Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAVBAR (Exactly styled like Marcus phone top bar) -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fas fa-bolt logo-icon"></i>
+        <span class="logo-text">Clutch<span class="accent">Store</span></span>
+      </a>
+
+      <!-- Thin Capitalized Spaced Navigation Links -->
+      <div class="nav-links" id="navLinks">
+        <a href="#smartphones">Phones</a>
+        <a href="#cases">Cases</a>
+        <a href="#headphones">Headphones</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#chargers">Chargers</a>
+        <a href="#watches">Watches</a>
+        <a href="#repair">Repairs</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Search Input Wrapper -->
+        <div class="nav-search-wrapper">
+          <div class="nav-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search..." autocomplete="off">
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <!-- Theme toggle -->
+        <button class="action-icon-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+        <!-- Compare Action -->
+        <button class="action-icon-btn" id="compareNavBtn" title="Compare Products" aria-label="Compare">
+          <i class="fas fa-chart-bar"></i>
+          <span class="badge-count" id="compareCount">0</span>
+        </button>
+
+        <!-- Wishlist Action -->
+        <button class="action-icon-btn" id="wishlistNavBtn" title="Wishlist" aria-label="Wishlist">
+          <i class="far fa-heart" id="wishlistIcon"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Shopping Bag/Cart -->
+        <button class="action-icon-btn cart-nav-btn" id="cartBtn" title="Shopping Cart" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count cart-count" id="cartCount">0</span>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / SLIDER BANNER (Interactive luxury phone slider) -->
+  <section class="hero" id="home">
+    <!-- Arrow Controls -->
+    <button class="slider-arrow prev" id="sliderPrevBtn" aria-label="Previous Slide">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="slider-arrow next" id="sliderNextBtn" aria-label="Next Slide">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="hero-slider" id="heroSlider">
+      <!-- Slide 1: iPhone 16 Pro Max -->
+      <div class="hero-slide active" data-index="0">
+        <div class="hero-content">
+          <div class="hero-price-badge">13 890 MAD <span>15 490 MAD</span></div>
+          <h1 class="hero-title">iPhone 16<br><span class="highlight">Pro Max</span></h1>
+          <p class="hero-subtitle">Experience next-level space-grade titanium engineering powered by Apple Intelligence.
+            Absolute pro camera sensor with stunning low-light captures, peak 5G performance, and unmatched battery
+            endurance.</p>
+          <div class="hero-cta">
+            <button onclick="orderProductViaWhatsApp('iPhone 16 Pro Max', '13890 MAD')" class="btn btn-primary">
+              <i class="fab fa-whatsapp"></i> Order Now
+            </button>
+            <a href="#cases" class="btn btn-ghost">Explore Cases</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="pixel-fold-wrapper">
+            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80"
+              alt="iPhone 16 Pro Max Titanium" class="hero-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Samsung Galaxy S24 Ultra -->
+      <div class="hero-slide" data-index="1">
+        <div class="hero-content">
+          <div class="hero-price-badge">11 490 MAD <span>12 990 MAD</span></div>
+          <h1 class="hero-title">Galaxy S24<br><span class="highlight">Ultra</span></h1>
+          <p class="hero-subtitle">Unleash the supreme capabilities of Galaxy AI. Enclosed in a titanium armor shielding
+            a gorgeous ultra-bright flat QHD+ display with professional 200MP zooming lens system.</p>
+          <div class="hero-cta">
+            <button onclick="orderProductViaWhatsApp('Samsung Galaxy S24 Ultra', '11490 MAD')" class="btn btn-primary">
+              <i class="fab fa-whatsapp"></i> Order Now
+            </button>
+            <a href="#chargers" class="btn btn-ghost">Explore Chargers</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="pixel-fold-wrapper">
+            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80"
+              alt="Samsung Galaxy S24 Ultra" class="hero-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Google Pixel Fold -->
+      <div class="hero-slide" data-index="2">
+        <div class="hero-content">
+          <div class="hero-price-badge">14 990 MAD <span>16 990 MAD</span></div>
+          <h1 class="hero-title">Google Pixel<br><span class="highlight">Fold</span></h1>
+          <p class="hero-subtitle">The ultimate thin multitasking foldable smartphone experience. Seamlessly folds open
+            to a spectacular immersive panoramic inner screen with advanced Google Tensor powerhouses.</p>
+          <div class="hero-cta">
+            <button onclick="orderProductViaWhatsApp('Google Pixel Fold', '14990 MAD')" class="btn btn-primary">
+              <i class="fab fa-whatsapp"></i> Order Now
+            </button>
+            <a href="#smartphones" class="btn btn-ghost">Browse Store</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="pixel-fold-wrapper">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
+              alt="Google Pixel Fold" class="hero-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </section>
+
+  <!-- CATEGORY CIRCLES STRIP (Directly matched mockup) -->
+  <section class="circles-section">
+    <div class="container circles-container">
+      <div class="circle-item" onclick="filterCategory('smartphone')">
+        <div class="circle-icon-box">
+          <i class="fas fa-mobile-screen-button"></i>
+        </div>
+        <span class="circle-title">Phones</span>
+        <span class="circle-count" id="count-smartphone">24 products</span>
+      </div>
+      <div class="circle-item" onclick="filterCategory('case')">
+        <div class="circle-icon-box">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <span class="circle-title">Cases</span>
+        <span class="circle-count" id="count-case">51 products</span>
+      </div>
+      <div class="circle-item" onclick="filterCategory('headphone')">
+        <div class="circle-icon-box">
+          <i class="fas fa-headphones"></i>
+        </div>
+        <span class="circle-title">Headphones</span>
+        <span class="circle-count" id="count-headphone">16 products</span>
+      </div>
+      <div class="circle-item" onclick="filterCategory('speaker')">
+        <div class="circle-icon-box">
+          <i class="fas fa-volume-high"></i>
+        </div>
+        <span class="circle-title">Speakers</span>
+        <span class="circle-count" id="count-speaker">12 products</span>
+      </div>
+      <div class="circle-item" onclick="filterCategory('charger')">
+        <div class="circle-icon-box">
+          <i class="fas fa-plug"></i>
+        </div>
+        <span class="circle-title">Chargers</span>
+        <span class="circle-count" id="count-charger">45 products</span>
+      </div>
+      <div class="circle-item" onclick="filterCategory('watch')">
+        <div class="circle-icon-box">
+          <i class="fas fa-clock"></i>
+        </div>
+        <span class="circle-title">Watches</span>
+        <span class="circle-count" id="count-watch">38 products</span>
+      </div>
+  </section>
+
+  <!-- CATEGORIES FILTER -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="categories-filter" id="categoriesFilter">
+        <button class="cat-btn active" data-filter="all">All Products</button>
+        <button class="cat-btn" data-filter="smartphone">Smartphones</button>
+        <button class="cat-btn" data-filter="case">Cases</button>
+        <button class="cat-btn" data-filter="headphone">Headphones</button>
+        <button class="cat-btn" data-filter="speaker">Speakers</button>
+        <button class="cat-btn" data-filter="charger">Chargers</button>
+        <button class="cat-btn" data-filter="watch">Smart Watches</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW IN STOCK SECTION (Nouvelle arrivage style - Smartphones) -->
+  <section class="products-section" id="smartphones">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Hurry up to buy</span>
+        <h2>Nouvelle arrivage</h2>
+        <p class="arrivals-desc">How can you evaluate content without design</p>
+      </div>
+      <div class="products-grid" id="smartphonesGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES SECTION -->
+  <section class="products-section alt-bg" id="cases">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Premium Shield</span>
+        <h2>Phone Cases &amp; Protection</h2>
+        <p class="arrivals-desc">High-end MagSafe and drop-proof cases for iPhone, Samsung, and Pixel</p>
+      </div>
+      <div class="products-grid" id="casesGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADPHONES SECTION -->
+  <section class="products-section" id="headphones">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Pure Sound</span>
+        <h2>Wireless Headphones</h2>
+        <p class="arrivals-desc">Active noise-canceling headsets with breathtaking sound purity</p>
+      </div>
+      <div class="products-grid" id="headphonesGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS SECTION -->
+  <section class="products-section alt-bg" id="speakers">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Premium Beats</span>
+        <h2>Bluetooth Speakers</h2>
+        <p class="arrivals-desc">Powerful portable music speakers with heavy bass and premium details</p>
+      </div>
+      <div class="products-grid" id="speakersGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARGERS SECTION -->
+  <section class="products-section" id="chargers">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Rapid Power</span>
+        <h2>Chargers &amp; Power</h2>
+        <p class="arrivals-desc">Intelligent high-wattage wall adapters, premium charging cables, and powerbanks</p>
+      </div>
+      <div class="products-grid" id="chargersGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SMART WATCHES SECTION -->
+  <section class="products-section alt-bg" id="watches">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Smart Wearables</span>
+        <h2>Smart Watches</h2>
+        <p class="arrivals-desc">Track your fitness, receive calls, and elevate your personal signature aesthetic</p>
+      </div>
+      <div class="products-grid" id="watchesGrid">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- REPAIR SERVICES (Emojis replaced with FontAwesome icons) -->
+  <section class="repair-section" id="repair">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Expert Lab</span>
+        <h2>Professional Repairs</h2>
+        <p>Super fast, certified repairs using original components with warranty.</p>
+      </div>
+      <div class="repair-grid">
+        <div class="repair-card">
+          <div class="repair-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Screen Replacement</h3>
+          <p>Original OLED/LCD screen restorations. TrueTone, 120Hz, and full touch sensitivity preserved.</p>
+          <div class="repair-price">From 299 MAD</div>
+          <a href="https://wa.me/212600000000?text=Hello! I need a screen replacement." class="btn btn-wa"
+            target="_blank">
+            <i class="fab fa-whatsapp"></i> Order Screen Repair
+          </a>
+        </div>
+        <div class="repair-card featured">
+          <div class="repair-badge">Highly Requested</div>
+          <div class="repair-icon"><i class="fas fa-battery-full"></i></div>
+          <h3>Battery Replacement</h3>
+          <p>Certified OEM batteries with full health recognition. Say goodbye to fast discharge.</p>
+          <div class="repair-price">From 199 MAD</div>
+          <a href="https://wa.me/212600000000?text=Hello! I need a battery replacement." class="btn btn-wa"
+            target="_blank">
+            <i class="fab fa-whatsapp"></i> Order Battery Repair
+          </a>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>Charging Port Repair</h3>
+          <p>Resolves loose contacts, fast charging failures, and USB-C/Lightning connector wear.</p>
+          <div class="repair-price">From 149 MAD</div>
+          <a href="https://wa.me/212600000000?text=Hello! I need a charging port repair." class="btn btn-wa"
+            target="_blank">
+            <i class="fab fa-whatsapp"></i> Order Port Repair
+          </a>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Software &amp; OS Repair</h3>
+          <p>System restoring, bootloop fixes, official unlock services, and full data recovery.</p>
+          <div class="repair-price">From 99 MAD</div>
+          <a href="https://wa.me/212600000000?text=Hello! I need software repair." class="btn btn-wa" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order Software Repair
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VIDEO REVIEWS SECTION (From the mockup) -->
+  <section class="video-reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-arrivals-header">
+        <span class="arrivals-sub">Video Reviews &amp; Guides</span>
+        <h2>Guides &amp; Unboxings</h2>
+        <p class="arrivals-desc">Detailed side-by-side spec comparison and screen assembly walk-throughs</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumbnail-wrapper">
+            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80"
+              alt="Pixel 9 Pro Video Review" class="video-thumb">
+            <div class="play-overlay">
+              <span class="play-btn-circle"><i class="fas fa-play"></i></span>
+            </div>
+            <span class="video-source"><i class="fab fa-youtube"></i> YouTube</span>
+            <span class="video-duration">8:32</span>
+          </div>
+          <h4>Google Pixel 9 Review &amp; Unboxing</h4>
+          <p>An in-depth look at Google's brand new compact flagship camera capabilities.</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-thumbnail-wrapper">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80"
+              alt="Pixel 9 Pro Fold Video Review" class="video-thumb">
+            <div class="play-overlay">
+              <span class="play-btn-circle"><i class="fas fa-play"></i></span>
+            </div>
+            <span class="video-source"><i class="fab fa-youtube"></i> YouTube</span>
+            <span class="video-duration">11:17</span>
+          </div>
+          <h4>Pixel 9 / 9 Pro / Pro Fold Differences</h4>
+          <p>Which new smartphone model should you choose? Side by side specifications analysis.</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-thumbnail-wrapper">
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=400&q=80"
+              alt="Pixel Tablet Video Review" class="video-thumb">
+            <div class="play-overlay">
+              <span class="play-btn-circle"><i class="fas fa-play"></i></span>
+            </div>
+            <span class="video-source"><i class="fab fa-youtube"></i> YouTube</span>
+            <span class="video-duration">12:36</span>
+          </div>
+          <h4>Pixel Tablet: Unboxing &amp; Full Setup Guide</h4>
+          <p>How to setup your new tablet dock as a smart speaker and premium control panel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2>Feedback From Customers</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+          </div>
+          <p>"Perfect repair service! My cracked Pixel display was replaced beautifully in just 45 minutes."</p>
+          <div class="reviewer">
+            <div class="avatar">YB</div><span>Youssef B. — Casablanca</span>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="stars">
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+          </div>
+          <p>"Incredibly fast shipping. Ordered the Pixel 9 Pro and it arrived the same afternoon. Brilliant prices!"
+          </p>
+          <div class="reviewer">
+            <div class="avatar">SL</div><span>Sara L. — Rabat</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+            <i class="fas fa-star text-gold"></i>
+          </div>
+          <p>"Great customer care on WhatsApp. They guided me securely on selecting the original Spigen protection
+            case."</p>
+          <div class="reviewer">
+            <div class="avatar">MO</div><span>Mohamed O. — Marrakech</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Questions &amp; Answers</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Do you offer official warranty on new devices? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">
+            <p>Yes, all new devices are sold sealed with an official 1-year Moroccan or brand manufacturer warranty.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Where is your actual repair shop located? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">
+            <p>Our physical shop is located in Casablanca at 123 Boulevard Hassan II. You are welcome to drop by
+              anytime.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How fast is delivery outside Casablanca? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">
+            <p>We partner with express courier agencies to guarantee delivery anywhere in Morocco within 24 to 48 hours
+              max.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Which payment options do you support? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">
+            <p>We accept bank transfer (CIH/Attijari), secure credit card online checkout, and Cash on Delivery (COD).
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Are all replacement parts original? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">
+            <p>Absolutely. We prioritize original certified components, ensuring full post-repair hardware
+              compatibility.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <h2>Reach Out To Us</h2>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i>
+            <p>123 Boulevard Hassan II, Casablanca, Morocco</p>
+          </div>
+          <div class="info-item"><i class="fas fa-phone"></i>
+            <p>+212 6 00 00 00 00</p>
+          </div>
+          <div class="info-item"><i class="fas fa-envelope"></i>
+            <p>contact@clutchstore.ma</p>
+          </div>
+          <div class="info-item"><i class="fas fa-clock"></i>
+            <p>Mon–Sat: 9AM – 8PM</p>
+          </div>
+          <a href="https://wa.me/212600000000" class="btn btn-wa mt" target="_blank">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fname" placeholder="Mohammed Alaoui" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+212 6XX XXX XXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>How can we assist you?</label>
+            <textarea id="fmsg" rows="4" placeholder="Type your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Send Inquiry <i class="fas fa-paper-plane"></i></button>
+          <div class="form-success" id="formSuccess">Message sent! We'll contact you shortly.</div>
+        </form>
+      </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Quality Assured</span>
+        <h2>Why Choose Clutch Store?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Fast Delivery</h3>
+          <p>Same-day delivery across Casablanca and Rabat. Nationwide shipping within 24-48 hours.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Trusted Products</h3>
+          <p>100% genuine products with manufacturer warranty and full accessories included.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-tags"></i></div>
+          <h3>Best Prices</h3>
+          <p>Highly competitive pricing in Morocco, with regular hot offers and discounts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><i class="fas fa-bolt logo-icon"></i><span class="logo-text">Clutch<span
+                class="accent">Store</span></span></div>
+          <p>Morocco's leading tech retailer. Premium smartphones, genuine accessories, smartwatches, and guaranteed
+            express repairs.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Catalog</h4>
+          <ul>
+            <li><a href="#smartphones">Smartphones</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#headphones">Headphones</a></li>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#chargers">Chargers</a></li>
+            <li><a href="#watches">Smart Watches</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help &amp; Support</h4>
+          <ul>
+            <li><a href="#faq">FAQ Hub</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Moroccan Shipping</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Authorized Store</h4>
+          <p style="color:var(--text2); font-size: 0.9rem; margin-bottom: 12px;">We support major domestic and
+            international payment formats:</p>
+          <div class="payment-methods">
+            <span class="pay-badge"><i class="fas fa-money-bill-wave"></i> COD</span>
+            <span class="pay-badge"><i class="fas fa-university"></i> Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Clutch Store. All rights reserved. Built with premium tech brand guidelines.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/212600000000?text=Hello! I found you on Clutch Store website." class="wa-float" target="_blank"
+    id="waFloat">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Chat with us!</span>
+  </a>
+
+  <!-- CART DRAWER MODAL -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Shopping Bag</h3>
+        <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Total Price: <span id="cartTotal">0 MAD</span></div>
+        <a href="#" class="btn btn-wa w-full" id="checkoutWaBtn" target="_blank">
+          <i class="fab fa-whatsapp"></i> Complete Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
